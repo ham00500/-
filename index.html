@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المحاسبة الشامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-gold: #f4a261;
+            --success: #06d6a0;
+            --warning: #ffd166;
+            --danger: #ef476f;
+            --text: #edf2f4;
+            --text-muted: #8d99ae;
+            --card-bg: #1a1a2e;
+            --card-border: rgba(233, 69, 96, 0.2);
+            --glass: rgba(26, 26, 46, 0.8);
+            --gradient-1: linear-gradient(135deg, #e94560 0%, #f4a261 100%);
+            --gradient-2: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+            --gradient-3: linear-gradient(135deg, #06d6a0 0%, #118ab2 100%);
+            --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            --shadow-glow: 0 0 30px rgba(233, 69, 96, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(233, 69, 96, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(244, 162, 97, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(6, 214, 160, 0.08) 0%, transparent 40%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2%, 2%) rotate(1deg); }
+            66% { transform: translate(-1%, 1%) rotate(-1deg); }
+        }
+
+        /* Header */
+        .header {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .logo h1 {
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .header-stat {
+            text-align: center;
+        }
+
+        .header-stat-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .header-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        .nav-tab.active {
+            background: var(--gradient-1);
+            border-color: transparent;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card.green::before { background: var(--gradient-3); }
+        .stat-card.gold::before { background: linear-gradient(135deg, #f4a261 0%, #e76f51 100%); }
+        .stat-card.blue::before { background: linear-gradient(135deg, #118ab2 0%, #073b4c 100%); }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card .stat-icon { background: rgba(233, 69, 96, 0.2); }
+        .stat-card.green .stat-icon { background: rgba(6, 214, 160, 0.2); }
+        .stat-card.gold .stat-icon { background: rgba(244, 162, 97, 0.2); }
+        .stat-card.blue .stat-icon { background: rgba(17, 138, 178, 0.2); }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .stat-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 5px;
+        }
+
+        .stat-change.positive {
+            color: var(--success);
+            background: rgba(6, 214, 160, 0.1);
+        }
+
+        .stat-change.negative {
+            color: var(--danger);
+            background: rgba(239, 71, 111, 0.1);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .card-title-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        select.form-input {
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-success {
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 15px;
+            border: 1px solid var(--card-border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: right;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        th {
+            background: rgba(233, 69, 96, 0.1);
+            font-weight: 600;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .amount {
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            font-weight: 700;
+        }
+
+        .amount-positive {
+            color: var(--success);
+        }
+
+        .amount-negative {
+            color: var(--danger);
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: rgba(6, 214, 160, 0.2);
+            color: var(--success);
+        }
+
+        .badge-warning {
+            background: rgba(255, 209, 102, 0.2);
+            color: var(--warning);
+        }
+
+        .badge-danger {
+            background: rgba(239, 71, 111, 0.2);
+            color: var(--danger);
+        }
+
+        /* Tax Section */
+        .tax-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tax-box {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1) 0%, rgba(244, 162, 97, 0.1) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .tax-box-value {
+            font-size: 1.75rem;
+            font-weight: 800;
+            font-family: 'Noto Kufi Arabic', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .tax-box-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Zakat Calculator */
+        .zakat-calculator {
+            background: linear-gradient(135deg, rgba(244, 162, 97, 0.1) 0%, rgba(231, 111, 81, 0.1) 100%);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .zakat-result {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(244, 162, 97, 0.1);
+            border-radius: 15px;
+            margin-top: 1.5rem;
+        }
+
+        .zakat-amount {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            font-family: 'Noto Kufi Arabic', sans-serif;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+        }
+
+        /* Chart Placeholder */
+        .chart-container {
+            height: 300px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 1rem;
+            height: 200px;
+            padding: 1rem;
+        }
+
+        .chart-bar {
+            width: 40px;
+            background: var(--gradient-1);
+            border-radius: 5px 5px 0 0;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-bar::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        /* Action Buttons in Tables */
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .action-btn.edit {
+            background: rgba(17, 138, 178, 0.2);
+            color: #118ab2;
+        }
+
+        .action-btn.delete {
+            background: rgba(239, 71, 111, 0.2);
+            color: var(--danger);
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Receipt Section */
+        .receipt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .receipt-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .receipt-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        .receipt-card h4 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* Print Styles */
+        @media print {
+            .header, .nav-tabs, .btn, .action-btn {
+                display: none;
+            }
+            
+            .card {
+                break-inside: avoid;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: var(--shadow);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast.success { border-right: 4px solid var(--success); }
+        .toast.error { border-right: 4px solid var(--danger); }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .quick-action-btn {
+            padding: 1rem 1.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+        }
+
+        .quick-action-btn:hover {
+            background: var(--gradient-1);
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+
+        .quick-action-btn .icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Two Column Layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">📊</div>
+                <h1>نظام المحاسبة الشامل</h1>
+            </div>
+            <div class="header-stats">
+                <div class="header-stat">
+                    <div class="header-stat-value" id="todayDate"></div>
+                    <div class="header-stat-label">التاريخ</div>
+                </div>
+                <div class="header-stat">
+                    <div class="header-stat-value" id="totalRecords">0</div>
+                    <div class="header-stat-label">إجمالي السجلات</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-tabs">
+        <button class="nav-tab active" data-section="dashboard">🏠 لوحة التحكم</button>
+        <button class="nav-tab" data-section="sales">🛒 المبيعات</button>
+        <button class="nav-tab" data-section="purchases">📦 المشتريات</button>
+        <button class="nav-tab" data-section="collection">💰 التحصيل</button>
+        <button class="nav-tab" data-section="taxes">🧾 الضرائب</button>
+        <button class="nav-tab" data-section="zakat">💎 الزكاة</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💵</div>
+                    <div class="stat-value" id="totalSales">0</div>
+                    <div class="stat-label">إجمالي المبيعات</div>
+                    <div class="stat-change positive">▲ 12% هذا الشهر</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon">🏷️</div>
+                    <div class="stat-value" id="totalPurchases">0</div>
+                    <div class="stat-label">إجمالي المشتريات</div>
+                    <div class="stat-change negative">▼ 5% هذا الشهر</div>
+                </div>
+                <div class="stat-card gold">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="totalCollection">0</div>
+                    <div class="stat-label">إجمالي التحصيل</div>
+                    <div class="stat-change positive">▲ 8% هذا الشهر</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-value" id="netProfit">0</div>
+                    <div class="stat-label">صافي الربح/الخسارة</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">📈</span>
+                        ملخص الأداء الشهري
+                    </h3>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-bars">
+                        <div class="chart-bar" style="height: 60%;" data-label="يناير"></div>
+                        <div class="chart-bar" style="height: 80%;" data-label="فبراير"></div>
+                        <div class="chart-bar" style="height: 45%;" data-label="مارس"></div>
+                        <div class="chart-bar" style="height: 90%;" data-label="أبريل"></div>
+                        <div class="chart-bar" style="height: 70%;" data-label="مايو"></div>
+                        <div class="chart-bar" style="height: 95%;" data-label="يونيو"></div>
+                        <div class="chart-bar" style="height: 85%;" data-label="يوليو"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="card-title-icon">🔥</span>
+                            آخر المعاملات
+                        </h3>
+                    </div>
+                    <div id="recentTransactions" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                    <th>المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="card-title-icon">⚡</span>
+                            إجراءات سريعة
+                        </h3>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="showSection('sales'); openModal('saleModal')">
+                            <span class="icon">🛒</span>
+                            إضافة بيع
+                        </button>
+                        <button class="quick-action-btn" onclick="showSection('purchases'); openModal('purchaseModal')">
+                            <span class="icon">📦</span>
+                            إضافة شراء
+                        </button>
+                        <button class="quick-action-btn" onclick="showSection('collection'); openModal('collectionModal')">
+                            <span class="icon">💰</span>
+                            إضافة تحصيل
+                        </button>
+                        <button class="quick-action-btn" onclick="showSection('taxes')">
+                            <span class="icon">🧾</span>
+                            حساب الضرائب
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales Section -->
+        <section id="sales" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">🛒</span>
+                        إدارة المبيعات
+                    </h3>
+                    <button class="btn btn-primary" onclick="openModal('saleModal')">
+                        ➕ إضافة عملية بيع
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>رقم الفاتورة</th>
+                                <th>العميل</th>
+                                <th>المنتجات</th>
+                                <th>الإجمالي</th>
+                                <th>الضريبة</th>
+                                <th>المبلغ النهائي</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: left;">
+                    <strong>إجمالي المبيعات: </strong>
+                    <span class="amount amount-positive" id="salesTotal">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Purchases Section -->
+        <section id="purchases" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">📦</span>
+                        إدارة المشتريات
+                    </h3>
+                    <button class="btn btn-primary" onclick="openModal('purchaseModal')">
+                        ➕ إضافة عملية شراء
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>رقم الطلب</th>
+                                <th>المورد</th>
+                                <th>المنتجات</th>
+                                <th>الإجمالي</th>
+                                <th>الضريبة</th>
+                                <th>المبلغ النهائي</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="purchasesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div style="margin-top: 1.5rem; text-align: left;">
+                    <strong>إجمالي المشتريات: </strong>
+                    <span class="amount amount-negative" id="purchasesTotal">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collection Section -->
+        <section id="collection" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">💰</span>
+                        إدارة التحصيلات
+                    </h3>
+                    <button class="btn btn-primary" onclick="openModal('collectionModal')">
+                        ➕ إضافة تحصيل
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>رقم إيصال</th>
+                                <th>العميل/الطرف</th>
+                                <th>نوع التحصيل</th>
+                                <th>المبلغ</th>
+                                <th>طريقة الدفع</th>
+                                <th>التاريخ</th>
+                                <th>ملاحظات</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="collectionTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="two-col" style="margin-top: 2rem;">
+                <div class="receipt-card">
+                    <h4>💵 تحصيلات نقدية</h4>
+                    <div class="amount amount-positive" style="font-size: 2rem;" id="cashCollection">0</div>
+                </div>
+                <div class="receipt-card">
+                    <h4>🏦 تحصيلات بنكية</h4>
+                    <div class="amount amount-positive" style="font-size: 2rem;" id="bankCollection">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Taxes Section -->
+        <section id="taxes" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">🧾</span>
+                        إدارة الضرائب
+                    </h3>
+                    <button class="btn btn-primary" onclick="openModal('taxModal')">
+                        ➕ إضافة ضريبة
+                    </button>
+                </div>
+
+                <div class="tax-summary">
+                    <div class="tax-box">
+                        <div class="tax-box-value" id="totalTaxCollected">0</div>
+                        <div class="tax-box-label">ضريبة المبيعات المحصلة</div>
+                    </div>
+                    <div class="tax-box">
+                        <div class="tax-box-value" id="totalTaxPaid">0</div>
+                        <div class="tax-box-label">ضريبة المشتريات المدفوعة</div>
+                    </div>
+                    <div class="tax-box">
+                        <div class="tax-box-value" id="netTax">0</div>
+                        <div class="tax-box-label">صافي الضريبة المستحقة</div>
+                    </div>
+                </div>
+
+                <div class="form-grid" style="margin-bottom: 2rem;">
+                    <div class="form-group">
+                        <label class="form-label">نسبة الضريبة (%)</label>
+                        <select class="form-input" id="taxRate" onchange="updateTaxCalculations()">
+                            <option value="5">5% - نسبة مخفضة</option>
+                            <option value="10">10% - نسبة متوسطة</option>
+                            <option value="15">15% - نسبة عالية</option>
+                            <option value="0">0% - معفي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نوع الضريبة</label>
+                        <select class="form-input" id="taxType">
+                            <option value="vat">ضريبة القيمة المضافة (VAT)</option>
+                            <option value="sales">ضريبة المبيعات</option>
+                            <option value="excise">ضريبة السلع الانتقائية</option>
+                            <option value="withholding">ضريبة الاستقطاع</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>رقم الضريبة</th>
+                                <th>النوع</th>
+                                <th>القاعدة</th>
+                                <th>النسبة</th>
+                                <th>المبلغ</th>
+                                <th>التاريخ</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taxTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Zakat Section -->
+        <section id="zakat" class="section">
+            <div class="zakat-calculator">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">💎</span>
+                        حاسبة الزكاة
+                    </h3>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">نقد في الصندوق والبنك</label>
+                        <input type="number" class="form-input" id="zakatCash" placeholder="أدخل المبلغ" oninput="calculateZakat()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">البضائع التجارية (بالسعر الحالي)</label>
+                        <input type="number" class="form-input" id="zakatInventory" placeholder="أدخل القيمة" oninput="calculateZakat()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الديون المستحقة للمؤسسة</label>
+                        <input type="number" class="form-input" id="zakatReceivables" placeholder="أدخل المبلغ" oninput="calculateZakat()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الأسهم والاستثمارات</label>
+                        <input type="number" class="form-input" id="zakatInvestments" placeholder="أدخل القيمة" oninput="calculateZakat()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نصاب الزكاة (حد أدنى)</label>
+                        <input type="number" class="form-input" id="zakatNisab" value="85" placeholder="بالجرام ذهب" oninput="calculateZakat()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">سعر جرام الذهب الحالي</label>
+                        <input type="number" class="form-input" id="goldPrice" value="300" placeholder="بالريال" oninput="calculateZakat()">
+                    </div>
+                </div>
+
+                <div class="zakat-result">
+                    <div style="color: var(--text-muted); margin-bottom: 0.5rem;">مبلغ الزكاة المستحقة (2.5%)</div>
+                    <div class="zakat-amount" id="zakatAmount">0</div>
+                    <div style="color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem;">
+                        نصاب الزكاة: <span id="zakatNisabValue">25,500</span> ريال
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem;">📋 تفاصيل حساب الزكاة</h4>
+                    <div id="zakatDetails" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>البند</th>
+                                    <th>المبلغ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>إجمالي النقد والبنك</td>
+                                    <td class="amount" id="zakatDetailCash">0</td>
+                                </tr>
+                                <tr>
+                                    <td>قيمة البضائع التجارية</td>
+                                    <td class="amount" id="zakatDetailInventory">0</td>
+                                </tr>
+                                <tr>
+                                    <td>الديون المستحقة</td>
+                                    <td class="amount" id="zakatDetailReceivables">0</td>
+                                </tr>
+                                <tr>
+                                    <td>الأسهم والاستثمارات</td>
+                                    <td class="amount" id="zakatDetailInvestments">0</td>
+                                </tr>
+                                <tr style="background: rgba(244, 162, 97, 0.1);">
+                                    <td><strong>الإجمالي</strong></td>
+                                    <td class="amount" id="zakatDetailTotal"><strong>0</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-title-icon">📜</span>
+                        سجل الزكاة
+                    </h3>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>السنة الهجرية</th>
+                                <th>الإجمالي الخاضع</th>
+                                <th>نسبة الزكاة</th>
+                                <th>مبلغ الزكاة</th>
+                                <th>تاريخ الدفع</th>
+                                <th>ملاحظات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="zakatHistoryBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Sale Modal -->
+    <div class="modal-overlay" id="saleModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🛒 إضافة عملية بيع</h3>
+                <button class="modal-close" onclick="closeModal('saleModal')">✕</button>
+            </div>
+            <form id="saleForm" onsubmit="saveSale(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">رقم الفاتورة</label>
+                        <input type="text" class="form-input" id="saleInvoice" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسم العميل</label>
+                        <input type="text" class="form-input" id="saleCustomer" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المنتجات/الخدمات</label>
+                        <input type="text" class="form-input" id="saleProducts" required placeholder="مثال: 5 × منتج أ, 3 × منتج ب">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ الإجمالي</label>
+                        <input type="number" class="form-input" id="saleAmount" required oninput="calculateSaleTax()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نسبة الضريبة (%)</label>
+                        <select class="form-input" id="saleTaxRate" onchange="calculateSaleTax()">
+                            <option value="15">15%</option>
+                            <option value="10">10%</option>
+                            <option value="5">5%</option>
+                            <option value="0">0%</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ النهائي (مع الضريبة)</label>
+                        <input type="number" class="form-input" id="saleTotal" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">طريقة الدفع</label>
+                        <select class="form-input" id="salePayment">
+                            <option value="cash">نقدي</option>
+                            <option value="bank">تحويل بنكي</option>
+                            <option value="check">شيك</option>
+                            <option value="installment">قسط</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الحالة</label>
+                        <select class="form-input" id="saleStatus">
+                            <option value="completed">مكتمل</option>
+                            <option value="pending">معلق</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea class="form-input" id="saleNotes" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('saleModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal-overlay" id="purchaseModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">📦 إضافة عملية شراء</h3>
+                <button class="modal-close" onclick="closeModal('purchaseModal')">✕</button>
+            </div>
+            <form id="purchaseForm" onsubmit="savePurchase(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">رقم الطلب</label>
+                        <input type="text" class="form-input" id="purchaseOrder" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسم المورد</label>
+                        <input type="text" class="form-input" id="purchaseSupplier" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المنتجات/الخدمات</label>
+                        <input type="text" class="form-input" id="purchaseProducts" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ الإجمالي</label>
+                        <input type="number" class="form-input" id="purchaseAmount" required oninput="calculatePurchaseTax()">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نسبة الضريبة (%)</label>
+                        <select class="form-input" id="purchaseTaxRate" onchange="calculatePurchaseTax()">
+                            <option value="15">15%</option>
+                            <option value="10">10%</option>
+                            <option value="5">5%</option>
+                            <option value="0">0%</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ النهائي (مع الضريبة)</label>
+                        <input type="number" class="form-input" id="purchaseTotal" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">طريقة الدفع</label>
+                        <select class="form-input" id="purchasePayment">
+                            <option value="cash">نقدي</option>
+                            <option value="bank">تحويل بنكي</option>
+                            <option value="check">شيك</option>
+                            <option value="credit">آجل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">الحالة</label>
+                        <select class="form-input" id="purchaseStatus">
+                            <option value="completed">مكتمل</option>
+                            <option value="pending">معلق</option>
+                            <option value="cancelled">ملغي</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea class="form-input" id="purchaseNotes" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('purchaseModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Collection Modal -->
+    <div class="modal-overlay" id="collectionModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">💰 إضافة تحصيل</h3>
+                <button class="modal-close" onclick="closeModal('collectionModal')">✕</button>
+            </div>
+            <form id="collectionForm" onsubmit="saveCollection(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">رقم الإيصال</label>
+                        <input type="text" class="form-input" id="collectionReceipt" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">اسم العميل/الطرف</label>
+                        <input type="text" class="form-input" id="collectionParty" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نوع التحصيل</label>
+                        <select class="form-input" id="collectionType">
+                            <option value="invoice">تحصيل فاتورة</option>
+                            <option value="advance">سلفة</option>
+                            <option value="return">مرتجعات</option>
+                            <option value="other">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ</label>
+                        <input type="number" class="form-input" id="collectionAmount" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">طريقة الدفع</label>
+                        <select class="form-input" id="collectionMethod">
+                            <option value="cash">نقدي</option>
+                            <option value="bank">تحويل بنكي</option>
+                            <option value="check">شيك</option>
+                            <option value="card">بطاقة ائتمانية</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">مرجع الفاتورة (اختياري)</label>
+                        <input type="text" class="form-input" id="collectionRef">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea class="form-input" id="collectionNotes" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('collectionModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tax Modal -->
+    <div class="modal-overlay" id="taxModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🧾 إضافة سجل ضريبي</h3>
+                <button class="modal-close" onclick="closeModal('taxModal')">✕</button>
+            </div>
+            <form id="taxForm" onsubmit="saveTax(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">رقم السجل</label>
+                        <input type="text" class="form-input" id="taxNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نوع الضريبة</label>
+                        <select class="form-input" id="taxTypeInput">
+                            <option value="vat">ضريبة القيمة المضافة</option>
+                            <option value="sales">ضريبة المبيعات</option>
+                            <option value="excise">ضريبة السلع</option>
+                            <option value="withholding">ضريبة الاستقطاع</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">القاعدة الضريبية</label>
+                        <input type="number" class="form-input" id="taxBase" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">نسبة الضريبة (%)</label>
+                        <select class="form-input" id="taxPercentage">
+                            <option value="15">15%</option>
+                            <option value="10">10%</option>
+                            <option value="5">5%</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">المبلغ</label>
+                        <input type="number" class="form-input" id="taxAmount" readonly>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ملاحظات</label>
+                    <textarea class="form-input" id="taxNotes" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">💾 حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('taxModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // Data Storage
+        let salesData = JSON.parse(localStorage.getItem('salesData')) || [];
+        let purchasesData = JSON.parse(localStorage.getItem('purchasesData')) || [];
+        let collectionData = JSON.parse(localStorage.getItem('collectionData')) || [];
+        let taxData = JSON.parse(localStorage.getItem('taxData')) || [];
+        let zakatHistory = JSON.parse(localStorage.getItem('zakatHistory')) || [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setTodayDate();
+            updateDashboard();
+            renderAllTables();
+            setupNavigation();
+            updateTaxCalculations();
+        });
+
+        // Set Today's Date
+        function setTodayDate() {
+            const today = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('todayDate').textContent = today.toLocaleDateString('ar-SA', options);
+        }
+
+        // Navigation
+        function setupNavigation() {
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    showSection(tab.dataset.section);
+                });
+            });
+        }
+
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            generateInvoiceNumber(modalId);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function generateInvoiceNumber(modalId) {
+            const year = new Date().getFullYear();
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            
+            if (modalId === 'saleModal') {
+                document.getElementById('saleInvoice').value = `INV-${year}-${random}`;
+            } else if (modalId === 'purchaseModal') {
+                document.getElementById('purchaseOrder').value = `PO-${year}-${random}`;
+            } else if (modalId === 'collectionModal') {
+                document.getElementById('collectionReceipt').value = `REC-${year}-${random}`;
+            } else if (modalId === 'taxModal') {
+                document.getElementById('taxNumber').value = `TAX-${year}-${random}`;
+            }
+        }
+
+        // Calculate Tax for Sales
+        function calculateSaleTax() {
+            const amount = parseFloat(document.getElementById('saleAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('saleTaxRate').value) || 0;
+            const total = amount + (amount * rate / 100);
+            document.getElementById('saleTotal').value = total.toFixed(2);
+        }
+
+        // Calculate Tax for Purchases
+        function calculatePurchaseTax() {
+            const amount = parseFloat(document.getElementById('purchaseAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('purchaseTaxRate').value) || 0;
+            const total = amount + (amount * rate / 100);
+            document.getElementById('purchaseTotal').value = total.toFixed(2);
+        }
+
+        // Calculate Tax Amount
+        function calculateTaxAmount() {
+            const base = parseFloat(document.getElementById('taxBase').value) || 0;
+            const rate = parseFloat(document.getElementById('taxPercentage').value) || 0;
+            document.getElementById('taxAmount').value = (base * rate / 100).toFixed(2);
+        }
+
+        document.getElementById('taxBase')?.addEventListener('input', calculateTaxAmount);
+        document.getElementById('taxPercentage')?.addEventListener('change', calculateTaxAmount);
+
+        // Save Sale
+        function saveSale(event) {
+            event.preventDefault();
+            const sale = {
+                id: Date.now(),
+                invoice: document.getElementById('saleInvoice').value,
+                customer: document.getElementById('saleCustomer').value,
+                products: document.getElementById('saleProducts').value,
+                amount: parseFloat(document.getElementById('saleAmount').value),
+                taxRate: parseFloat(document.getElementById('saleTaxRate').value),
+                total: parseFloat(document.getElementById('saleTotal').value),
+                tax: parseFloat(document.getElementById('saleTotal').value) - parseFloat(document.getElementById('saleAmount').value),
+                payment: document.getElementById('salePayment').value,
+                status: document.getElementById('saleStatus').value,
+                notes: document.getElementById('saleNotes').value,
+                date: new Date().toISOString()
+            };
+            salesData.push(sale);
+            localStorage.setItem('salesData', JSON.stringify(salesData));
+            closeModal('saleModal');
+            renderSalesTable();
+            updateDashboard();
+            showToast('تم حفظ عملية البيع بنجاح', 'success');
+            event.target.reset();
+        }
+
+        // Save Purchase
+        function savePurchase(event) {
+            event.preventDefault();
+            const purchase = {
+                id: Date.now(),
+                order: document.getElementById('purchaseOrder').value,
+                supplier: document.getElementById('purchaseSupplier').value,
+                products: document.getElementById('purchaseProducts').value,
+                amount: parseFloat(document.getElementById('purchaseAmount').value),
+                taxRate: parseFloat(document.getElementById('purchaseTaxRate').value),
+                total: parseFloat(document.getElementById('purchaseTotal').value),
+                tax: parseFloat(document.getElementById('purchaseTotal').value) - parseFloat(document.getElementById('purchaseAmount').value),
+                payment: document.getElementById('purchasePayment').value,
+                status: document.getElementById('purchaseStatus').value,
+                notes: document.getElementById('purchaseNotes').value,
+                date: new Date().toISOString()
+            };
+            purchasesData.push(purchase);
+            localStorage.setItem('purchasesData', JSON.stringify(purchasesData));
+            closeModal('purchaseModal');
+            renderPurchasesTable();
+            updateDashboard();
+            showToast('تم حفظ عملية الشراء بنجاح', 'success');
+            event.target.reset();
+        }
+
+        // Save Collection
+        function saveCollection(event) {
+            event.preventDefault();
+            const collection = {
+                id: Date.now(),
+                receipt: document.getElementById('collectionReceipt').value,
+                party: document.getElementById('collectionParty').value,
+                type: document.getElementById('collectionType').value,
+                amount: parseFloat(document.getElementById('collectionAmount').value),
+                method: document.getElementById('collectionMethod').value,
+                ref: document.getElementById('collectionRef').value,
+                notes: document.getElementById('collectionNotes').value,
+                date: new Date().toISOString()
+            };
+            collectionData.push(collection);
+            localStorage.setItem('collectionData', JSON.stringify(collectionData));
+            closeModal('collectionModal');
+            renderCollectionTable();
+            updateDashboard();
+            showToast('تم حفظ التحصيل بنجاح', 'success');
+            event.target.reset();
+        }
+
+        // Save Tax
+        function saveTax(event) {
+            event.preventDefault();
+            const tax = {
+                id: Date.now(),
+                number: document.getElementById('taxNumber').value,
+                type: document.getElementById('taxTypeInput').value,
+                base: parseFloat(document.getElementById('taxBase').value),
+                rate: parseFloat(document.getElementById('taxPercentage').value),
+                amount: parseFloat(document.getElementById('taxAmount').value),
+                notes: document.getElementById('taxNotes').value,
+                date: new Date().toISOString()
+            };
+            taxData.push(tax);
+            localStorage.setItem('taxData', JSON.stringify(taxData));
+            closeModal('taxModal');
+            renderTaxTable();
+            updateTaxCalculations();
+            showToast('تم حفظ السجل الضريبي بنجاح', 'success');
+            event.target.reset();
+        }
+
+        // Render Tables
+        function renderSalesTable() {
+            const tbody = document.getElementById('salesTableBody');
+            tbody.innerHTML = salesData.map((sale, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${sale.invoice}</td>
+                    <td>${sale.customer}</td>
+                    <td>${sale.products}</td>
+                    <td class="amount">${formatNumber(sale.amount)}</td>
+                    <td class="amount">${formatNumber(sale.tax)} (${sale.taxRate}%)</td>
+                    <td class="amount amount-positive">${formatNumber(sale.total)}</td>
+                    <td>${new Date(sale.date).toLocaleDateString('ar-SA')}</td>
+                    <td><span class="badge ${getStatusBadge(sale.status)}">${getStatusText(sale.status)}</span></td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteSale(${sale.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('salesTotal').textContent = formatNumber(getTotalSales());
+        }
+
+        function renderPurchasesTable() {
+            const tbody = document.getElementById('purchasesTableBody');
+            tbody.innerHTML = purchasesData.map((purchase, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${purchase.order}</td>
+                    <td>${purchase.supplier}</td>
+                    <td>${purchase.products}</td>
+                    <td class="amount">${formatNumber(purchase.amount)}</td>
+                    <td class="amount">${formatNumber(purchase.tax)} (${purchase.taxRate}%)</td>
+                    <td class="amount amount-negative">${formatNumber(purchase.total)}</td>
+                    <td>${new Date(purchase.date).toLocaleDateString('ar-SA')}</td>
+                    <td><span class="badge ${getStatusBadge(purchase.status)}">${getStatusText(purchase.status)}</span></td>
+                    <td>
+                        <button class="action-btn delete" onclick="deletePurchase(${purchase.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+            document.getElementById('purchasesTotal').textContent = formatNumber(getTotalPurchases());
+        }
+
+        function renderCollectionTable() {
+            const tbody = document.getElementById('collectionTableBody');
+            tbody.innerHTML = collectionData.map((col, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${col.receipt}</td>
+                    <td>${col.party}</td>
+                    <td>${getCollectionTypeText(col.type)}</td>
+                    <td class="amount amount-positive">${formatNumber(col.amount)}</td>
+                    <td>${getPaymentMethodText(col.method)}</td>
+                    <td>${new Date(col.date).toLocaleDateString('ar-SA')}</td>
+                    <td>${col.notes || '-'}</td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteCollection(${col.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+            
+            // Update collection summaries
+            const cashTotal = collectionData.filter(c => c.method === 'cash').reduce((sum, c) => sum + c.amount, 0);
+            const bankTotal = collectionData.filter(c => c.method !== 'cash').reduce((sum, c) => sum + c.amount, 0);
+            document.getElementById('cashCollection').textContent = formatNumber(cashTotal);
+            document.getElementById('bankCollection').textContent = formatNumber(bankTotal);
+        }
+
+        function renderTaxTable() {
+            const tbody = document.getElementById('taxTableBody');
+            tbody.innerHTML = taxData.map((tax, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${tax.number}</td>
+                    <td>${getTaxTypeText(tax.type)}</td>
+                    <td class="amount">${formatNumber(tax.base)}</td>
+                    <td>${tax.rate}%</td>
+                    <td class="amount">${formatNumber(tax.amount)}</td>
+                    <td>${new Date(tax.date).toLocaleDateString('ar-SA')}</td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteTax(${tax.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderZakatHistory() {
+            const tbody = document.getElementById('zakatHistoryBody');
+            tbody.innerHTML = zakatHistory.map((z, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td>${z.year}</td>
+                    <td class="amount">${formatNumber(z.total)}</td>
+                    <td>${z.rate}%</td>
+                    <td class="amount">${formatNumber(z.amount)}</td>
+                    <td>${z.paidDate || '-'}</td>
+                    <td>${z.notes || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Delete Functions
+        function deleteSale(id) {
+            if (confirm('هل أنت متأكد من حذف هذه العملية؟')) {
+                salesData = salesData.filter(s => s.id !== id);
+                localStorage.setItem('salesData', JSON.stringify(salesData));
+                renderSalesTable();
+                updateDashboard();
+                showToast('تم حذف عملية البيع', 'success');
+            }
+        }
+
+        function deletePurchase(id) {
+            if (confirm('هل أنت متأكد من حذف هذه العملية؟')) {
+                purchasesData = purchasesData.filter(p => p.id !== id);
+                localStorage.setItem('purchasesData', JSON.stringify(purchasesData));
+                renderPurchasesTable();
+                updateDashboard();
+                showToast('تم حذف عملية الشراء', 'success');
+            }
+        }
+
+        function deleteCollection(id) {
+            if (confirm('هل أنت متأكد من حذف هذا التحصيل؟')) {
+                collectionData = collectionData.filter(c => c.id !== id);
+                localStorage.setItem('collectionData', JSON.stringify(collectionData));
+                renderCollectionTable();
+                updateDashboard();
+                showToast('تم حذف التحصيل', 'success');
+            }
+        }
+
+        function deleteTax(id) {
+            if (confirm('هل أنت متأكد من حذف هذا السجل؟')) {
+                taxData = taxData.filter(t => t.id !== id);
+                localStorage.setItem('taxData', JSON.stringify(taxData));
+                renderTaxTable();
+                updateTaxCalculations();
+                showToast('تم حذف السجل الضريبي', 'success');
+            }
+        }
+
+        // Helper Functions
+        function formatNumber(num) {
+            return new Intl.NumberFormat('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(num);
+        }
+
+        function getStatusBadge(status) {
+            const badges = {
+                'completed': 'badge-success',
+                'pending': 'badge-warning',
+                'cancelled': 'badge-danger'
+            };
+            return badges[status] || '';
+        }
+
+        function getStatusText(status) {
+            const texts = {
+                'completed': 'مكتمل',
+                'pending': 'معلق',
+                'cancelled': 'ملغي'
+            };
+            return texts[status] || status;
+        }
+
+        function getPaymentMethodText(method) {
+            const texts = {
+                'cash': 'نقدي',
+                'bank': 'تحويل بنكي',
+                'check': 'شيك',
+                'card': 'بطاقة ائتمانية',
+                'credit': 'آجل',
+                'installment': 'قسط'
+            };
+            return texts[method] || method;
+        }
+
+        function getCollectionTypeText(type) {
+            const texts = {
+                'invoice': 'تحصيل فاتورة',
+                'advance': 'سلفة',
+                'return': 'مرتجعات',
+                'other': 'أخرى'
+            };
+            return texts[type] || type;
+        }
+
+        function getTaxTypeText(type) {
+            const texts = {
+                'vat': 'ضريبة القيمة المضافة',
+                'sales': 'ضريبة المبيعات',
+                'excise': 'ضريبة السلع',
+                'withholding': 'ضريبة الاستقطاع'
+            };
+            return texts[type] || type;
+        }
+
+        // Calculate Totals
+        function getTotalSales() {
+            return salesData.reduce((sum, s) => sum + s.total, 0);
+        }
+
+        function getTotalPurchases() {
+            return purchasesData.reduce((sum, p) => sum + p.total, 0);
+        }
+
+        function getTotalCollection() {
+            return collectionData.reduce((sum, c) => sum + c.amount, 0);
+        }
+
+        function getTotalSalesTax() {
+            return salesData.reduce((sum, s) => sum + s.tax, 0);
+        }
+
+        function getTotalPurchasesTax() {
+            return purchasesData.reduce((sum, p) => sum + p.tax, 0);
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('totalSales').textContent = formatNumber(getTotalSales());
+            document.getElementById('totalPurchases').textContent = formatNumber(getTotalPurchases());
+            document.getElementById('totalCollection').textContent = formatNumber(getTotalCollection());
+            document.getElementById('netProfit').textContent = formatNumber(getTotalSales() - getTotalPurchases());
+            document.getElementById('totalRecords').textContent = salesData.length + purchasesData.length + collectionData.length;
+            
+            // Recent Transactions
+            const allTransactions = [
+                ...salesData.map(s => ({...s, type: 'sale', typeText: 'بيع', displayTotal: s.total})),
+                ...purchasesData.map(p => ({...p, type: 'purchase', typeText: 'شراء', displayTotal: p.total})),
+                ...collectionData.map(c => ({...c, type: 'collection', typeText: 'تحصيل', displayTotal: c.amount}))
+            ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            
+            const recentBody = document.getElementById('recentTransactionsBody');
+            recentBody.innerHTML = allTransactions.map(t => `
+                <tr>
+                    <td>${new Date(t.date).toLocaleDateString('ar-SA')}</td>
+                    <td><span class="badge ${t.type === 'sale' ? 'badge-success' : t.type === 'purchase' ? 'badge-danger' : 'badge-warning'}">${t.typeText}</span></td>
+                    <td>${t.customer || t.supplier || t.party || '-'}</td>
+                    <td class="amount ${t.type === 'sale' || t.type === 'collection' ? 'amount-positive' : 'amount-negative'}">${formatNumber(t.displayTotal)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // Update Tax Calculations
+        function updateTaxCalculations() {
+            const salesTax = getTotalSalesTax();
+            const purchasesTax = getTotalPurchasesTax();
+            document.getElementById('totalTaxCollected').textContent = formatNumber(salesTax);
+            document.getElementById('totalTaxPaid').textContent = formatNumber(purchasesTax);
+            document.getElementById('netTax').textContent = formatNumber(salesTax - purchasesTax);
+        }
+
+        // Zakat Calculator
+        function calculateZakat() {
+            const cash = parseFloat(document.getElementById('zakatCash').value) || 0;
+            const inventory = parseFloat(document.getElementById('zakatInventory').value) || 0;
+            const receivables = parseFloat(document.getElementById('zakatReceivables').value) || 0;
+            const investments = parseFloat(document.getElementById('zakatInvestments').value) || 0;
+            const nisabGrams = parseFloat(document.getElementById('zakatNisab').value) || 85;
+            const goldPrice = parseFloat(document.getElementById('goldPrice').value) || 300;
+            
+            const nisabValue = nisabGrams * goldPrice;
+            const total = cash + inventory + receivables + investments;
+            const zakat = total >= nisabValue ? total * 0.025 : 0;
+            
+            document.getElementById('zakatAmount').textContent = formatNumber(zakat);
+            document.getElementById('zakatNisabValue').textContent = formatNumber(nisabValue);
+            
+            document.getElementById('zakatDetailCash').textContent = formatNumber(cash);
+            document.getElementById('zakatDetailInventory').textContent = formatNumber(inventory);
+            document.getElementById('zakatDetailReceivables').textContent = formatNumber(receivables);
+            document.getElementById('zakatDetailInvestments').textContent = formatNumber(investments);
+            document.getElementById('zakatDetailTotal').textContent = formatNumber(total);
+        }
+
+        // Render All Tables
+        function renderAllTables() {
+            renderSalesTable();
+            renderPurchasesTable();
+            renderCollectionTable();
+            renderTaxTable();
+            renderZakatHistory();
+        }
+
+        // Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <span>${type === 'success' ? '✅' : '❌'}</span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
